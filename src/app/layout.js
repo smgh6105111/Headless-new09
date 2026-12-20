@@ -24,17 +24,20 @@ export default function RootLayout({ children }) {
       lang="en"
       className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
     >
-      <body className="min-h-full flex flex-col">
-        <div>
+      <body className="bg-[#040b14] text-white">
+        <div className="flex min-h-screen">
+          {/* 1. Sidebar Header (Fixed on desktop) */}
           <Header />
-        </div>
-        <div className="xl:pl-64">
-          {" "}
-          {/* This adds padding-left equal to the sidebar width */}
-          <main>{children}</main>
-        </div>
-        <div>
-          <Footer />
+
+          {/* 2. Main Content Area */}
+          {/* We need to make sure this area holds BOTH children and the Footer */}
+          <div className="flex-1 flex flex-col lg:pl-[255px]">
+            {" "}
+            {/* lg:pl-[300px] pushes content past the sidebar */}
+            <div className="flex-grow">{children}</div>
+            {/* Footer goes HERE so it sits inside the main content column, beside the sidebar */}
+            <Footer />
+          </div>
         </div>
       </body>
     </html>
