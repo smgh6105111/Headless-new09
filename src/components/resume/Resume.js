@@ -1,6 +1,5 @@
 // 1. REMOVED the curly braces because getResumeItems is a 'default' export
 import getResumeItems from "../../lib/resume/getResumeItems";
-import ResumeSection from "@/components/resume/ResumeSection";
 
 // 2. ADDED 'default' so Next.js can recognize this as the main page component
 export default async function ResumePage() {

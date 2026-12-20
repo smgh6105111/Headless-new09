@@ -1,6 +1,5 @@
 import getResumeItems from "@/lib/resume/getResumeItems";
 import ResumeSection from "@/components/resume/ResumeSection";
-import BookReader from "../../lib/resume/BookReader";
 import Resume from "@/components/resume/Resume";
 
 export default async function ResumePage() {
@@ -12,9 +11,6 @@ export default async function ResumePage() {
       <Resume />
       {/* Pass the destructured arrays as clean props */}
       <ResumeSection education={education} experience={experience} />
-      <div className="mt-4">
-        <BookReader />
-      </div>
     </main>
   );
 }
